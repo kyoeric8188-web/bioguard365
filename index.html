@@ -313,7 +313,120 @@ function v56Log(action,item,actor,detail){const entry={at:new Date().toISOString
 function v56IsOverdue(x){const due=String(x.actionDue||'');return !!due&&due<v53Today()&&(x.actionStatus||'미배정')!=='조치완료'}
 function v56RenderActions(){const overdue=v53Registry.filter(v56IsOverdue).length,unassigned=v53Registry.filter(x=>!x.actionOwner||(x.actionStatus||'미배정')==='미배정').length,planned=v53Registry.filter(x=>x.actionStatus==='조치예정').length,doing=v53Registry.filter(x=>x.actionStatus==='조치중').length,done=v53Registry.filter(x=>x.actionStatus==='조치완료').length;$('v56AuditList').innerHTML=v56Audit.slice(0,12).map(x=>'<div class="v56-audit-row"><div><b>'+escapeHTML(x.action)+' · '+escapeHTML(x.region||'')+' '+escapeHTML(x.city||'')+' '+escapeHTML(x.disease||'')+'</b><small>'+escapeHTML(x.actor)+' · '+escapeHTML(x.detail)+'</small></div><small>'+escapeHTML(String(x.at||'').replace('T',' ').slice(0,16))+'</small></div>').join('')||'<p class="muted">기록된 변경 이력이 없습니다.</p>';$('v56ActionFilter').title='기한 초과 '+overdue+'건 · 담당 미배정 '+unassigned+'건 · 조치 예정 '+planned+'건 · 조치 중 '+doing+'건 · 완료 '+done+'건';}
 function v56Export(){const fields=['date','region','city','disease','category','sourceType','source','url','reviewStatus','reviewedBy','reviewedAt','reviewNote','actionOwner','actionDue','actionStatus','actionNote','importedAt'];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';const csv='\uFEFF'+[fields,...v53Registry.map(x=>fields.map(k=>x[k]||''))].map(row=>row.map(q).join(',')).join('\r\n');v55Download('BioGuard365-V56-data-followup-'+v53Today()+'.csv',csv,'text/csv;charset=utf-8')}
-function v56PrintReport(){const today=v53Today(),overdue=v53Registry.filter(v56IsOverdue),pending=v53Registry.filter(x=>(x.reviewStatus||'검토대기')==='검토대기'),verified=v53Registry.filter(x=>x.reviewStatus==='검토완료'),rejected=v53Registry.filter(x=>x.reviewStatus==='반려'),unassigned=v53Registry.filter(x=>!x.actionOwner||(x.actionStatus||'미배정')==='미배정'),planned=v53Registry.filter(x=>x.actionStatus==='조치예정'),doing=v53Registry.filter(x=>x.actionStatus==='조치중'),done=v53Registry.filter(x=>x.actionStatus==='조치완료');const by=key=>Object.entries(v53Registry.reduce((a,x)=>{const k=x[key]||'미분류';a[k]=(a[k]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]);const esc=escapeHTML,section=(title,items)=>'<h2>'+title+'</h2><p>'+items.map(([k,v])=>esc(k)+' '+v+'건').join(' · ')+'</p>';const trs=v53Registry.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.region)+' '+esc(x.city||'')+'</td><td>'+esc(x.disease)+'</td><td>'+esc(x.source||'출처 미기재')+'</td><td>'+esc(x.reviewStatus||'검토대기')+'</td><td>'+esc(x.actionOwner||'미배정')+'</td><td>'+esc(x.actionDue||'—')+'</td><td>'+esc(x.actionStatus||'미배정')+'</td></tr>').join('');const w=window.open('','_blank');if(!w){alert('팝업이 차단되었습니다. 이 사이트의 팝업을 허용한 뒤 다시 실행하세요.');return}w.document.open();w.document.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>BioGuard 365 자료·후속조치 현황</title><style>body{font-family:Arial,"Malgun Gothic",sans-serif;color:#18251f;margin:28px;font-size:12px}h1{font-size:22px;margin-bottom:4px}h2{font-size:14px;margin:16px 0 5px}p{margin:4px 0 12px;color:#4c5c53}.meta{color:#69776f;font-size:10px}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{border:1px solid #dce4df;padding:6px;text-align:left;font-size:10px}th{background:#f1f6f3}footer{margin-top:18px;color:#66736c;font-size:10px}@media print{body{margin:12mm}}</style></head><body><h1>BioGuard 365 자료 및 후속조치 현황</h1><p class="meta">생성일 '+today+' · 현재 브라우저 저장자료 기준 · 중앙서버 통계 아님</p><h2>검토 현황</h2><p>전체 '+v53Registry.length+'건 · 검토 대기 '+pending.length+'건 · 완료 '+verified.length+'건 · 반려 '+rejected.length+'건</p><h2>후속조치 현황</h2><p>기한 초과 '+overdue.length+'건 · 담당 미배정 '+unassigned.length+'건 · 예정 '+planned.length+'건 · 진행 '+doing.length+'건 · 완료 '+done.length+'건</p>'+section('자료 분류',by('category'))+section('자료 출처 성격',by('sourceType'))+section('시도별 등록 건수',by('region'))+'<h2>자료별 출처 및 후속조치</h2><table><thead><tr><th>일자</th><th>지역</th><th>항목</th><th>출처</th><th>검토</th><th>담당</th><th>기한</th><th>조치</th></tr></thead><tbody>'+trs+'</tbody></table><footer>사용자가 등록한 자료의 업무 참고 요약입니다. 공식 전국 발생현황·위험도 판정 또는 기관 인증 감사보고서가 아닙니다. 원문과 기준일을 확인하세요.</footer><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>');w.document.close()}
+function v56PrintReport(){const today=v53Today(),overdue=v53Registry.filter(v56IsOverdue),pending=v53Registry.filter(x=>(x.reviewStatus||'검토대기')==='검토대기'),verified=v53Registry.filter(x=>x.reviewStatus==='검토완료'),rejected=v53Registry.filter(x=>x.reviewStatus==='반려'),unassigned=v53Registry.filter(x=>!x.actionOwner||(x.actionStatus||'미배정')==='미배정'),planned=v53Registry.filter(x=>x.actionStatus==='조치예정'),doing=v53Registry.filter(x=>x.actionStatus==='조치중'),done=v53Registry.filter(x=>x.actionStatus==='조치완료');const by=key=>Object.entries(v53Registry.reduce((a,x)=>{const k=x[key]||'미분류';a[k]=(a[k]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]);const esc=escapeHTML,section=(title,items)=>'<h2>'+title+'</h2><p>'+items.map(([k,v])=>esc(k)+' '+v+'건').join(' · ')+'</p>';const trs=v53Registry.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.region)+' '+esc(x.city||'')+'</td><td>'+esc(x.disease)+'</td><td>'+esc(x.source||'출처 미기재')+'</td><td>'+esc(x.reviewStatus||'검토대기')+'</td><td>'+esc(x.actionOwner||'미배정')+'</td><td>'+esc(x.actionDue||'—')+'</td><td>'+esc(x.actionStatus||'미배정')+'</td></tr>').join('');const w=window.open('','_blank');if(!w){alert('팝업이 차단되었습니다. 이 사이트의 팝업을 허용한 뒤 다시 실행하세요.');return}w.document.open();w.document.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>BioGuard 365 자료·후속조치 현황</title><style>body{font-family:Arial,"Malgun Gothic",sans-serif;color:#18251f;margin:28px;font-size:12px}h1{font-size:22px;margin-bottom:4px}h2{font-size:14px;margin:16px 0 5px}p{margin:4px 0 12px;color:#4c5c53}.meta{color:#69776f;font-size:10px}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{border:1px solid #dce4df;padding:6px;text-align:left;font-size:10px}th{background:#f1f6f3}footer{margin-top:18px;color:#66736c;font-size:10px}@media print{body{margin:12mm}}</style>
+<style id="v62-nav-readability">
+/* V6.2 — preserve BioGuard Apple visual language; improve navigation legibility only */
+@media (min-width: 901px) {
+  header nav[aria-label="주요 서비스"] {
+    max-width: 1440px;
+    min-height: 76px;
+    padding: 13px 24px;
+    gap: clamp(10px, 1.15vw, 17px);
+    align-items: center;
+  }
+  header nav[aria-label="주요 서비스"] .brand {
+    flex: 0 0 auto;
+    margin-right: clamp(10px, 1.5vw, 22px);
+    font-size: 23px;
+    letter-spacing: -1.1px;
+  }
+  .v61-public-nav {
+    flex: 1 1 auto;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: clamp(7px, .7vw, 11px);
+    min-width: 0;
+  }
+  .v61-public-nav > button,
+  .v61-menu > summary {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .v61-public-nav > button:hover,
+  .v61-menu > summary:hover {
+    background: #edf4ef;
+    border-color: #e1ebe4;
+    color: #145d48;
+  }
+  .v61-public-nav > button.active,
+  .v61-public-nav > button[aria-current="page"],
+  .v61-menu[open] > summary {
+    background: #e7f1eb;
+    color: #145d48;
+    border-color: #dce9e0;
+  }
+  .v61-menu-panel button {
+    min-height: 40px;
+    padding: 10px 13px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .v61-staff-menu {
+    flex: 0 0 auto;
+    margin-left: 4px;
+  }
+}
+@media (max-width: 900px) {
+  header nav[aria-label="주요 서비스"] {
+    row-gap: 10px;
+  }
+  .v61-public-nav {
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .v61-public-nav > button,
+  .v61-menu > summary {
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 13px;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+  }
+  .v61-menu-panel button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  header nav[aria-label="주요 서비스"] {
+    padding: 11px 14px;
+    gap: 9px;
+  }
+  header nav[aria-label="주요 서비스"] .brand {
+    font-size: 21px;
+  }
+  .v61-public-nav {
+    width: 100%;
+    gap: 6px;
+    row-gap: 7px;
+  }
+  .v61-public-nav > button,
+  .v61-menu > summary {
+    min-height: 39px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .v61-menu-panel {
+    min-width: 200px;
+  }
+  .v61-menu-panel button {
+    min-height: 42px;
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+}
+</style>
+
+</head><body><h1>BioGuard 365 자료 및 후속조치 현황</h1><p class="meta">생성일 '+today+' · 현재 브라우저 저장자료 기준 · 중앙서버 통계 아님</p><h2>검토 현황</h2><p>전체 '+v53Registry.length+'건 · 검토 대기 '+pending.length+'건 · 완료 '+verified.length+'건 · 반려 '+rejected.length+'건</p><h2>후속조치 현황</h2><p>기한 초과 '+overdue.length+'건 · 담당 미배정 '+unassigned.length+'건 · 예정 '+planned.length+'건 · 진행 '+doing.length+'건 · 완료 '+done.length+'건</p>'+section('자료 분류',by('category'))+section('자료 출처 성격',by('sourceType'))+section('시도별 등록 건수',by('region'))+'<h2>자료별 출처 및 후속조치</h2><table><thead><tr><th>일자</th><th>지역</th><th>항목</th><th>출처</th><th>검토</th><th>담당</th><th>기한</th><th>조치</th></tr></thead><tbody>'+trs+'</tbody></table><footer>사용자가 등록한 자료의 업무 참고 요약입니다. 공식 전국 발생현황·위험도 판정 또는 기관 인증 감사보고서가 아닙니다. 원문과 기준일을 확인하세요.</footer><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>');w.document.close()}
 function v55RenderReview(){
  const pending=v53Registry.filter(x=>(x.reviewStatus||'검토대기')==='검토대기').length;
  const verified=v53Registry.filter(x=>x.reviewStatus==='검토완료').length;
