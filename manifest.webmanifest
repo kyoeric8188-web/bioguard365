@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "BioGuard 365",
+  "short_name": "BioGuard",
+  "description": "가축질병·야생조류·흡혈곤충 예찰 및 방역 업무지원",
+  "lang": "ko-KR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f5f5f7",
+  "theme_color": "#17664e",
+  "categories": ["health", "productivity", "utilities"],
+  "icons": [
+    {"src": "/icons/bioguard.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
