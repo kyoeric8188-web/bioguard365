@@ -280,7 +280,7 @@ function v55Download(name,content,type){
 }
 function v55Backup(){
  const storage={};for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('bg365'))storage[key]=localStorage.getItem(key)}
- const payload={format:'bioguard365-local-backup',schemaVersion:1,appVersion:'5.6',exportedAt:new Date().toISOString(),storage};
+ const payload={format:'bioguard365-local-backup',schemaVersion:1,appVersion:'6.0',exportedAt:new Date().toISOString(),storage};
  v55Download('BioGuard365-backup-'+v53Today()+'.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');
  $('v55BackupStatus').textContent='백업 파일 생성 완료 · '+Object.keys(storage).length+'개 저장 항목 · '+v53Registry.length+'개 통합자료';
 }
@@ -365,8 +365,14 @@ $('v60Login').onclick=async()=>{if(!v60Client){v60Status('먼저 연결 설정�
 async function v60LoadOrgs(){if(!v60Client){v60Status('먼저 Supabase 연결 설정을 저장하세요.');return}const {data:{user},error:authErr}=await v60Client.auth.getUser();if(authErr||!user){v60Status('로그인이 필요합니다. 이메일 로그인 링크를 먼저 확인하세요.');return}v60User=user;const {data,error}=await v60Client.from('bioguard_org_members').select('org_id,role,bioguard_orgs(id,name)').eq('user_id',user.id);if(error){v60Status('조직 조회 실패: '+error.message+' · schema-v6.sql 실행 및 멤버 등록 여부를 확인하세요.');return}v60Orgs=(data||[]).map(x=>({id:x.org_id,role:x.role,name:x.bioguard_orgs?.name||'조직'}));$('v60Org').innerHTML='<option value="">조직을 선택하세요</option>'+v60Orgs.map(o=>'<option value="'+escapeHTML(o.id)+'">'+escapeHTML(o.name)+' · '+escapeHTML(o.role)+'</option>').join('');v60Status(v60Orgs.length?'로그인 완료 · '+user.email+' · 소속 조직 '+v60Orgs.length+'개':'로그인 완료 · 조직 멤버십이 없습니다. 관리자가 조직과 멤버십을 등록해야 합니다.')}
 $('v60Refresh').onclick=v60LoadOrgs;
 function v60LocalRecords(){
- const out=[],add=(type,key,arr)=>{if(Array.isArray(arr))arr.forEach((payload,i)=>out.push({record_type:type,record_key:String(payload.id||payload.date&&payload.species&&payload.date+'|'+payload.species||payload.date&&payload.region&&payload.date+'|'+payload.region+'|'+(payload.type||'')||payload.date||i),payload}))};
- add('case','',v53Registry);add('diagnosis','',records);add('daily','',days);add('observation','',obs);add('workflow','',wfData);add('audit','',v56Audit);
+ const out=[];
+ const add=(type,arr,keyFn)=>{if(Array.isArray(arr))arr.forEach((payload,i)=>{const key=keyFn(payload,i);out.push({record_type:type,record_key:String(key),payload})})};
+ add('case',v53Registry,(x,i)=>[x.date,x.region,x.city||'',x.disease,x.category||'가축질병 발생'].join('|'));
+ add('diagnosis',records,(x,i)=>x.id||[x.date,x.species,x.region||'',i].join('|'));
+ add('daily',days,(x,i)=>[x.date,x.species].join('|'));
+ add('observation',obs,(x,i)=>[x.date,x.region,x.type,x.source||'',i].join('|'));
+ add('workflow',wfData,(x,i)=>x.id||String(i));
+ add('audit',v56Audit,(x,i)=>x.id||[x.at,x.action,x.region||'',x.disease||'',i].join('|'));
  const unique=new Map();out.forEach(x=>unique.set(x.record_type+'|'+x.record_key,x));return [...unique.values()];
 }
 async function v60Sync(){
@@ -382,7 +388,7 @@ async function v60Sync(){
   for(const item of local){
    const old=map.get(item.record_type+'|'+item.record_key);
    if(!old){const {error}=await v60Client.from('bioguard_records').insert({org_id:orgId,...item});if(error)throw error;pushed++}
-   else{const localAt=Date.parse(item.payload.updatedAt||item.payload.updated_at||item.payload.importedAt||item.payload.at||'')||0,remoteAt=Date.parse(old.updated_at)||0;if(localAt>remoteAt){const {error}=await v60Client.from('bioguard_records').update({payload:item.payload}).eq('id',old.id);if(error)throw error;pushed++}else if(remoteAt>localAt)conflicts++}
+   else{const localAt=Date.parse(item.payload.updatedAt||item.payload.updated_at||item.payload.actionUpdatedAt||item.payload.reviewedAt||item.payload.importedAt||item.payload.at||item.payload.date||'')||0,remoteAt=Date.parse(old.updated_at)||0;if(localAt>remoteAt){const {error}=await v60Client.from('bioguard_records').update({payload:item.payload}).eq('id',old.id);if(error)throw error;pushed++}else if(remoteAt>localAt)conflicts++}
   }
   const {data:all,error:fe}=await v60Client.from('bioguard_records').select('record_type,record_key,payload,updated_at').eq('org_id',orgId);if(fe)throw fe;
   const remoteMap=new Map((all||[]).map(x=>[x.record_type+'|'+x.record_key,x]));
