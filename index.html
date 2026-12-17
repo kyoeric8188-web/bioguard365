@@ -221,6 +221,66 @@ nav{gap:9px}
 @media(max-width:900px){.v62-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.v61-public-nav>button,.v61-menu>summary{font-size:12px;padding:9px 10px}.v62-shortcut-grid{grid-template-columns:1fr;gap:9px}.v62-shortcut{min-height:84px;padding:14px}.v61-role-card>p{min-height:0}}
 </style>
+<style id="v64-visual-repair">
+/* BioGuard 365: restore the V6.4 visual system */
+:root{--v64-green:#17664e;--v64-green-dark:#10523f;--v64-ink:#18231d;--v64-muted:#69766f;--v64-line:#e5ebe7;--v64-surface:#fff;--v64-bg:#f5f7f5}
+body{background:var(--v64-bg);color:var(--v64-ink)}
+header.v64-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--v64-line);box-shadow:0 2px 12px rgba(20,45,32,.035);backdrop-filter:blur(16px)}
+header.v64-header .v64-nav{max-width:1440px;min-height:78px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:20px;flex-wrap:nowrap}
+.v64-brand{display:flex!important;align-items:center;gap:10px;flex:0 0 auto;width:auto!important;margin:0 18px 0 0!important;color:var(--v64-ink);text-decoration:none;font-size:22px;font-weight:800;letter-spacing:-.7px}
+.v64-brand img{display:block;width:48px;height:48px;object-fit:contain;flex:0 0 48px}
+.v64-brand b{color:var(--v64-green)}
+.v64-public-nav{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.1vw,16px);flex:1;min-width:0}
+.v64-nav-item{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 11px!important;border:0;border-radius:12px;background:transparent!important;color:#34433a!important;font-size:13px;font-weight:650;white-space:nowrap}
+.v64-nav-item:hover,.v64-nav-item:focus-visible{background:#edf4ef!important;color:var(--v64-green)!important}
+.v64-nav-item svg{display:block;width:21px!important;height:21px!important;min-width:21px;fill:none!important;stroke:currentColor!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 21px}
+.v64-nav-menu{position:relative;flex:0 0 auto}
+.v64-nav-menu>summary{list-style:none;cursor:pointer}
+.v64-nav-menu>summary::-webkit-details-marker{display:none}
+.v64-nav-menu>summary i{font-style:normal;color:#829087;font-size:11px;margin-left:2px}
+.v64-staff-menu{position:relative;flex:0 0 auto}
+.v64-staff-menu>summary{list-style:none;cursor:pointer;padding:10px 14px;border:1px solid var(--v64-line);border-radius:12px;background:#f7faf8;color:#34433a;font-size:13px;font-weight:650;white-space:nowrap}
+.v64-staff-menu>summary::-webkit-details-marker{display:none}
+.v61-menu-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:60;min-width:190px;padding:7px;background:#fff;border:1px solid var(--v64-line);border-radius:14px;box-shadow:0 12px 35px rgba(20,45,32,.13);display:grid;gap:3px}
+.v61-menu-panel button{width:100%;text-align:left;border-radius:9px;padding:10px 12px;background:#fff;color:#26352c;font-size:13px;font-weight:550}
+.v61-menu-panel button:hover{background:#eef5f0;color:var(--v64-green)}
+.v61-menu-panel.v61-right{left:auto;right:0}
+main main{max-width:1200px;margin:0 auto;padding:34px 28px 64px}
+.v64-home{display:block;width:100%}
+.v64-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:28px;align-items:center;min-height:360px;padding:44px 48px;border:1px solid #e4eee7;border-radius:28px;background:linear-gradient(120deg,#fff 0%,#f0f7f2 100%);box-shadow:0 8px 28px rgba(20,45,32,.045);overflow:hidden}
+.v64-hero-copy{max-width:690px}
+.v64-hero-label{margin:0 0 14px;color:var(--v64-green);font-size:13px;font-weight:800;letter-spacing:.07em}
+.v64-hero h1{margin:0;color:var(--v64-ink);font-size:clamp(34px,4vw,52px);font-weight:800;line-height:1.22;letter-spacing:-1.8px}
+.v64-hero h1 strong{font-weight:850}
+.v64-hero h1 em{color:var(--v64-green);font-style:normal}
+.v64-hero-description{margin:18px 0 0;color:var(--v64-muted);font-size:15px;line-height:1.75}
+.v64-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.v64-hero-actions button{min-height:46px;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700}
+.v64-hero-actions .v64-primary{background:var(--v64-green);color:#fff}
+.v64-hero-actions .v64-primary:hover{background:var(--v64-green-dark)}
+.v64-hero-actions .v64-outline{background:#fff;color:var(--v64-green);border:1px solid #cbdcd1}
+.v64-hero-photo{position:relative;min-height:260px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.95) 0 7%,transparent 7.5%),radial-gradient(ellipse at 68% 110%,#8fb89d 0 24%,transparent 24.5%),radial-gradient(ellipse at 28% 110%,#b4cfb9 0 30%,transparent 30.5%),linear-gradient(145deg,#e4f0e7,#c7dfcf 58%,#a6c7b1)}
+.v64-hero-photo:before{content:"";position:absolute;width:150px;height:150px;right:18%;top:20%;border-radius:50%;background:rgba(255,255,255,.48);filter:blur(1px)}
+.v64-hero-photo:after{content:"";position:absolute;left:12%;right:8%;bottom:0;height:42%;border-radius:50% 50% 0 0;background:linear-gradient(150deg,#789f82,#4d8061)}
+.v64-section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 2px 16px}
+.v64-section-heading h2{margin:0;color:var(--v64-ink);font-size:22px;letter-spacing:-.6px}
+.v64-section-heading p{margin:0;color:var(--v64-muted);font-size:13px}
+.v64-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.v64-role-card{display:flex;align-items:flex-start;gap:16px;min-width:0;padding:22px;border:1px solid var(--v64-line);border-radius:20px;background:#fff;box-shadow:0 3px 14px rgba(20,45,32,.025)}
+.v64-role-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:#edf5ef;color:var(--v64-green)}
+.v64-role-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.v64-role-content{min-width:0}
+.v64-role-content h3{margin:0 0 6px;color:var(--v64-ink);font-size:17px}
+.v64-role-content p{margin:0 0 14px;color:var(--v64-muted);font-size:13px;line-height:1.6}
+.v64-role-content button{padding:9px 12px;border-radius:10px;background:#edf5ef;color:var(--v64-green);font-size:12px;font-weight:700}
+.v64-shortcut-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.v64-shortcut{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;min-height:118px;padding:16px 10px;border:1px solid var(--v64-line);border-radius:17px;background:#fff;color:#34433a;font-size:13px;font-weight:700}
+.v64-shortcut:hover{border-color:#b7d0bf;background:#f8fbf8}
+.v64-shortcut svg{width:30px;height:30px;display:block;fill:none;stroke:var(--v64-green);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.v64-disclaimer{margin:22px 2px 0;padding:13px 16px;border-radius:12px;background:#eef3ef;color:#6b776f;font-size:12px}
+@media(max-width:1050px){header.v64-header .v64-nav{gap:8px;padding:10px 16px}.v64-brand{margin-right:4px!important;font-size:19px}.v64-brand img{width:40px;height:40px;flex-basis:40px}.v64-nav-item{gap:5px;padding:8px 7px!important;font-size:12px}.v64-nav-item svg{width:18px!important;height:18px!important;min-width:18px;flex-basis:18px}.v64-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){header.v64-header{position:sticky}.v64-nav{overflow-x:auto!important;justify-content:flex-start!important;min-height:68px!important}.v64-brand{font-size:17px;gap:6px}.v64-brand img{width:34px;height:34px;flex-basis:34px}.v64-public-nav{justify-content:flex-start;flex:0 0 auto;gap:4px}.v64-nav-item{flex-direction:column;gap:3px;min-width:76px;min-height:56px;font-size:10px}.v64-nav-item svg{width:19px!important;height:19px!important}.v64-staff-menu>summary{font-size:11px;padding:9px}.v64-hero{grid-template-columns:1fr;min-height:0;padding:28px 22px;gap:20px}.v64-hero h1{font-size:34px}.v64-hero-photo{min-height:150px}.v64-section-heading{display:block;margin-top:27px}.v64-section-heading p{margin-top:5px}.v64-role-grid{grid-template-columns:1fr}.v64-role-card{padding:18px}main main{padding:20px 14px 42px}.v64-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 <header class="v64-header"><nav class="v64-nav" aria-label="주요 서비스">
 <a href="#home" class="brand v64-brand" data-page="home" aria-label="BioGuard 365 홈으로 이동"><img src="/icons/bioguard.svg" alt=""><span>BioGuard <b>365</b></span></a>
 <div class="v64-public-nav" aria-label="국민 및 농가 서비스">
