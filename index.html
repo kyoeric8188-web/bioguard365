@@ -559,7 +559,7 @@ const v53AddBatchOriginal=v53AddBatch;
 v53AddBatch=function(items,name,source,skipped=0){const prepared=items.map(x=>({...x,reviewStatus:x.reviewStatus||'검토대기'}));return v53AddBatchOriginal(prepared,name,source,skipped)};
 const v53FilteredOriginal=filteredRows;
 filteredRows=function(){const all=v53FilteredOriginal(),status=$('reviewFilter')?.value||'';return all.filter(x=>!status||(x.reviewStatus||'검토대기')===status)};
-v55Init();v53RenderReview();const v55ReviewRenderOriginal=v55RenderReview;v55RenderReview=function(){v55ReviewRenderOriginal();if($('v56AuditList'))v56RenderActions()};const v53AddBatchV56Original=v53AddBatch;v53AddBatch=function(items,name,source,skipped=0){const result=v53AddBatchV56Original(items,name,source,skipped);if(result.added||result.duplicates)v56Log('자료 등록',null,'자료 등록 사용자',name+' · 신규 '+result.added+'건 / 중복 '+result.duplicates+'건');return result};v56RenderActions();
+v55Init();v55RenderReview();const v55ReviewRenderOriginal=v55RenderReview;v55RenderReview=function(){v55ReviewRenderOriginal();if($('v56AuditList'))v56RenderActions()};const v53AddBatchV56Original=v53AddBatch;v53AddBatch=function(items,name,source,skipped=0){const result=v53AddBatchV56Original(items,name,source,skipped);if(result.added||result.duplicates)v56Log('자료 등록',null,'자료 등록 사용자',name+' · 신규 '+result.added+'건 / 중복 '+result.duplicates+'건');return result};v56RenderActions();
 
 // V6.0 cloud sync. Client uses publishable/anon key only; RLS enforces org boundaries.
 const v60CfgKey='bg365-cloud-config-v60';
