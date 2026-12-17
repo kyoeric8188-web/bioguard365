@@ -1,2 +1,1 @@
-# BioGuard 365 V2.0
-기존 저장소 루트에 index.html과 api 폴더를 업로드하세요. Vercel Other 설정, 빌드 명령 없음. 환경변수 MAFRA_API_KEY 설정 후 재배포. 공식 API 명세의 HTTP 주소는 암호화되지 않으므로 기관 운영 전 HTTPS 지원 여부 확인 필수. API는 첫 100건 표본이며 최신/전수 통계가 아닙니다. 응답 형식 및 실연동 미검증. 지도는 외부 CDN 및 GitHub GeoJSON을 브라우저에서 로딩하며 오프라인 미지원. 경계 2023년 가공본: https://github.com/KnellBalm/kr-admin-geojson . 철새 위치는 예시 참고 좌표이며 공식 목록 미검증. 기존 로컬 기록 키 bg365 유지. 관리자 인증 없음. 실제 AI 미연결.
+V2.1: index.html, official-extract.csv, api 폴더를 기존 저장소 루트에 업로드. 공식 보도자료 6건 수기 발췌(전체 아님). CSV/Excel 첫 시트, 시도/질병명/발생일자 필수. 파일은 브라우저 메모리에서 처리. Excel CDN 필요. API 기존 코드 유지. 지도 색상은 선택 자료에 포함된 행 존재 여부이며 위험도 아님. 기존 자가진단 로컬 저장 유지.
