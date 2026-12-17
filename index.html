@@ -426,6 +426,180 @@ function v56PrintReport(){const today=v53Today(),overdue=v53Registry.filter(v56I
 }
 </style>
 
+
+<style id="v63-apple-nav">
+/* V6.3 — keep V6.1 information architecture; return navigation to the existing quiet Apple-like visual system */
+header nav[aria-label="주요 서비스"]{
+  max-width:1440px;
+  min-height:72px;
+  padding:10px 24px 0;
+  gap:clamp(12px,1.35vw,20px);
+  align-items:stretch;
+}
+header nav[aria-label="주요 서비스"] .brand{
+  flex:0 0 auto;
+  align-self:center;
+  margin-right:clamp(8px,1.2vw,18px);
+  font-size:23px;
+  letter-spacing:-1.1px;
+}
+.v61-public-nav{
+  flex:1 1 auto;
+  min-width:0;
+  justify-content:center;
+  align-items:stretch;
+  flex-wrap:nowrap;
+  gap:clamp(5px,.65vw,10px);
+}
+.v61-public-nav>button,
+.v61-menu>summary{
+  position:relative;
+  min-height:62px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 clamp(9px,.9vw,14px);
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#39443e;
+  font-size:14px;
+  line-height:1.3;
+  font-weight:650;
+  letter-spacing:-.035em;
+  white-space:nowrap;
+  box-shadow:none;
+  transition:color .18s ease;
+}
+.v61-public-nav>button:hover,
+.v61-menu>summary:hover{
+  background:transparent;
+  border-color:transparent;
+  color:#17664e;
+}
+.v61-public-nav>button.active,
+.v61-public-nav>button[aria-current="page"]{
+  background:transparent;
+  border-color:transparent;
+  color:#17664e;
+}
+.v61-public-nav>button.active:after,
+.v61-public-nav>button[aria-current="page"]:after{
+  content:"";
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:0;
+  height:3px;
+  border-radius:3px 3px 0 0;
+  background:#17664e;
+}
+.v61-menu>summary::-webkit-details-marker{display:none}
+.v61-menu>summary:after{
+  content:"";
+  width:7px;
+  height:7px;
+  margin: -4px 0 0 9px;
+  border-right:1.7px solid #718078;
+  border-bottom:1.7px solid #718078;
+  transform:rotate(45deg);
+  transition:transform .18s ease,margin .18s ease;
+}
+.v61-menu[open]>summary:after{
+  margin-top:4px;
+  transform:rotate(225deg);
+}
+.v61-menu[open]>summary{
+  background:transparent;
+  color:#17664e;
+}
+.v61-menu-panel{
+  top:calc(100% - 2px);
+  min-width:210px;
+  padding:7px;
+  border:1px solid #e7ece8;
+  border-radius:14px;
+  background:rgba(255,255,255,.98);
+  box-shadow:0 12px 32px rgba(20,45,32,.10);
+}
+.v61-menu-panel button{
+  min-height:40px;
+  padding:10px 12px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#263d33;
+  font-size:13px;
+  font-weight:600;
+  text-align:left;
+}
+.v61-menu-panel button:hover{background:#f3f7f4;color:#145d48}
+.v61-staff-menu{
+  flex:0 0 auto;
+  align-self:center;
+  margin-left:clamp(6px,1vw,14px);
+}
+.v61-staff-menu>summary{
+  min-height:42px;
+  padding:0 15px;
+  border:1px solid #dfe7e2;
+  border-radius:999px;
+  background:#fff;
+  color:#263d33;
+  font-size:14px;
+}
+.v61-staff-menu>summary:hover,
+.v61-staff-menu[open]>summary{
+  border-color:#b9d3c4;
+  background:#f8fbf9;
+  color:#145d48;
+}
+@media(max-width:1100px){
+  header nav[aria-label="주요 서비스"]{gap:8px;padding-left:16px;padding-right:16px}
+  header nav[aria-label="주요 서비스"] .brand{font-size:21px;margin-right:4px}
+  .v61-public-nav{gap:2px}
+  .v61-public-nav>button,.v61-menu>summary{font-size:13px;padding-left:8px;padding-right:8px}
+}
+@media(max-width:900px){
+  header nav[aria-label="주요 서비스"]{
+    min-height:0;
+    padding:10px 16px 0;
+    gap:8px;
+    align-items:center;
+  }
+  header nav[aria-label="주요 서비스"] .brand{min-height:42px;margin-right:auto}
+  .v61-public-nav{
+    order:3;
+    width:100%;
+    flex:1 0 100%;
+    justify-content:flex-start;
+    gap:3px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .v61-public-nav::-webkit-scrollbar{display:none}
+  .v61-public-nav>button,.v61-menu>summary{
+    min-height:48px;
+    padding:0 12px;
+    font-size:13px;
+  }
+  .v61-public-nav>button.active:after{left:10px;right:10px}
+  .v61-staff-menu{margin-left:8px}
+}
+@media(max-width:600px){
+  header nav[aria-label="주요 서비스"]{padding:8px 12px 0;gap:5px}
+  header nav[aria-label="주요 서비스"] .brand{font-size:20px}
+  .v61-public-nav{gap:0}
+  .v61-public-nav>button,.v61-menu>summary{
+    min-height:46px;
+    padding:0 10px;
+    font-size:12px;
+  }
+  .v61-staff-menu>summary{min-height:38px;padding:0 11px;font-size:12px}
+  .v61-menu-panel{min-width:196px}
+}
+</style>
+
 </head><body><h1>BioGuard 365 자료 및 후속조치 현황</h1><p class="meta">생성일 '+today+' · 현재 브라우저 저장자료 기준 · 중앙서버 통계 아님</p><h2>검토 현황</h2><p>전체 '+v53Registry.length+'건 · 검토 대기 '+pending.length+'건 · 완료 '+verified.length+'건 · 반려 '+rejected.length+'건</p><h2>후속조치 현황</h2><p>기한 초과 '+overdue.length+'건 · 담당 미배정 '+unassigned.length+'건 · 예정 '+planned.length+'건 · 진행 '+doing.length+'건 · 완료 '+done.length+'건</p>'+section('자료 분류',by('category'))+section('자료 출처 성격',by('sourceType'))+section('시도별 등록 건수',by('region'))+'<h2>자료별 출처 및 후속조치</h2><table><thead><tr><th>일자</th><th>지역</th><th>항목</th><th>출처</th><th>검토</th><th>담당</th><th>기한</th><th>조치</th></tr></thead><tbody>'+trs+'</tbody></table><footer>사용자가 등록한 자료의 업무 참고 요약입니다. 공식 전국 발생현황·위험도 판정 또는 기관 인증 감사보고서가 아닙니다. 원문과 기준일을 확인하세요.</footer><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>');w.document.close()}
 function v55RenderReview(){
  const pending=v53Registry.filter(x=>(x.reviewStatus||'검토대기')==='검토대기').length;
